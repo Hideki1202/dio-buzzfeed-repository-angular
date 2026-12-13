@@ -1,0 +1,18 @@
+<section class="quiz">
+  @if (!finished()) {
+    <div class="question-box">
+      <h2>{{ current().question }}</h2>
+    </div>
+    <div class="options">
+      @for (option of current().options; track option.id) {
+        <button class="option" (click)="choose(option)">{{ option.name }}</button>
+      }
+    </div>
+  } @else {
+    <div class="question-box result">
+      <h3>O Seu Resultado é:</h3>
+      <p>{{ result() }}</p>
+      <button class="option restart" (click)="restart()">Refazer quiz</button>
+    </div>
+  }
+</section>
